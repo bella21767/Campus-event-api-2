@@ -1,30 +1,31 @@
-# Campus Events API
+# Campus Events API – JWT Authentication
 
-A RESTful backend API for managing campus events and sessions, built with **NestJS** and TypeScript.
+## Overview
+JWT authentication implemented using NestJS, Passport and Argon2.
 
 ## Features
-- JWT authentication
-- Role-based authorization
-- Event and session management
-- Organizer ownership validation
-- Event filtering and sorting
-- Pagination
-- Request validation
-- Swagger API documentation
+- User registration and login
+- Argon2 password hashing
+- 15-minute access tokens and 7-day refresh tokens
+- JWT-protected routes using `APP_GUARD`
+- Public routes using `@Public()`
+- Refresh-token rotation and logout
+- Swagger Bearer authentication
 
-## Tech Stack
-- NestJS
-- TypeScript
-- Passport & JWT
-- Swagger
+## API Endpoints
 
-## Run Locally
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register |
+| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/refresh` | Refresh tokens |
+| POST | `/api/auth/logout` | Logout |
+| GET | `/api/auth/me` | Current user |
 
-```bash
-npm install
-npm run start:dev
-```
+## Configuration
+Set `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` in `.env`.
 
-API base URL: `http://localhost:3000/api`
+**Note:** User data is currently stored in memory and resets when the server restarts.
 
-API documentation: `http://localhost:3000/docs`
+## Technologies
+NestJS, TypeScript, Passport JWT, Argon2, class-validator and Swagger.
